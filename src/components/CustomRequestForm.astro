@@ -1,0 +1,76 @@
+---
+import site from '../data/site.json';
+const email = site.contactEmail || 'orders@foggylayers.com';
+---
+<form class="custom-request-form" action={`mailto:${email}`} method="post" enctype="text/plain">
+  <div class="form-row">
+    <label>
+      Your name
+      <input type="text" name="name" required autocomplete="name" />
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" required autocomplete="email" />
+    </label>
+  </div>
+  <label>
+    What are you looking to make?
+    <select name="type" required>
+      <option value="">Select one…</option>
+      <option value="Print an existing model">Print an existing model (STL / 3MF / OBJ)</option>
+      <option value="Design help">Design help from a sketch or idea</option>
+      <option value="Custom color or size of an existing print">Custom color or size of an existing print</option>
+      <option value="Something else">Something else</option>
+    </select>
+  </label>
+  <label>
+    Tell us more
+    <textarea name="details" rows="6" required placeholder="Size, color, quantity, deadline, how you’ll use it, or any links / file notes…"></textarea>
+  </label>
+  <label class="checkbox">
+    <input type="checkbox" name="pickup" value="yes" />
+    Prefer local pickup in Everett, WA
+  </label>
+  <button type="submit" class="button">Send request</button>
+  <p class="form-note">This opens your email app with a pre-filled message to {email}. You can also <a href={site.facebookUrl}>message us on Facebook</a>.</p>
+</form>
+
+<style>
+  .custom-request-form {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 36rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 540px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+  }
+  input, select, textarea {
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border, #d0d0d0);
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 8rem; }
+  .checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+  }
+  .form-note {
+    font-size: 0.85rem;
+    color: var(--muted, #666);
+    margin: 0;
+  }
+</style>
