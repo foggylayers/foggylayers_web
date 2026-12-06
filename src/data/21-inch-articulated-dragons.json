@@ -1,0 +1,40 @@
+{
+  "id": "21-inch-articulated-dragons",
+  "name": "21-Inch Articulated Dragons",
+  "category": "Dragons",
+  "eyebrow": "They wiggle from head to tail. $10 each.",
+  "description": "These colorful articulated dragons stretch 21 inches from head to tail and wiggle through every linked segment. Raised scales, sharp spikes, and detailed faces make each dragon stand out. Choose a fiery rainbow, green-and-blue, or pink-and-purple dragon. Each one takes more than 12 hours to print layer by layer. Shipping or local pickup in Everett, WA.",
+  "images": [
+    "/images/21-inch-articulated-dragons.webp"
+  ],
+  "imagePosition": "50% 50%",
+  "imageScale": 1,
+  "imageFit": "contain",
+  "imageAspectRatio": "4 / 3",
+  "imageWidth": 800,
+  "imageHeight": 600,
+  "cardImageAlt": "Three colorful 21-inch articulated 3D-printed dragons in fiery rainbow, green-and-blue, and pink-and-purple",
+  "color": "Fiery rainbow, green and blue, or pink and purple",
+  "priceCents": 1000,
+  "priceLabel": "$10 each",
+  "priceNote": "Each dragon takes more than 12 hours to print layer by layer.",
+  "status": "available",
+  "size": "About 21 inches long (53.3 cm)",
+  "material": "3D-printed plastic",
+  "variants": [
+    {
+      "id": "fiery-rainbow",
+      "name": "Fiery rainbow"
+    },
+    {
+      "id": "green-blue",
+      "name": "Green and blue"
+    },
+    {
+      "id": "pink-purple",
+      "name": "Pink and purple"
+    }
+  ],
+  "variantLabel": "Choose your color",
+  "sharedGallery": true
+}

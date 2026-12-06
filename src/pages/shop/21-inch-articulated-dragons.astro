@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import FacebookLink from '../../components/FacebookLink.astro';
+import product from '../../data/21-inch-articulated-dragons.json';
+---
+<Layout title={product.name} description={product.description}>
+  <section class="container product-detail" data-product-detail={product.id}>
+    <p class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/shop/">The collection</a><span>/</span><span>{product.name}</span></p>
+    <div class="product-layout">
+      <div class="product-gallery">
+        <button class="product-main-image" data-photo-zoom aria-label={`Enlarge photo of ${product.name}`} style={`aspect-ratio:${product.imageAspectRatio}`}>
+          <img src={product.images[0]} alt={product.cardImageAlt} data-main-photo width={product.imageWidth} height={product.imageHeight} style={`object-position:${product.imagePosition};object-fit:${product.imageFit}`}/>
+        </button>
+        <p class="privacy-note" data-photo-instructions>Actual available colors may vary slightly from the photographed examples. Click the image for a closer look.</p>
+      </div>
+      <div class="detail-copy">
+        <p class="eyebrow">Dragons / Foggy Layers</p>
+        <h1>{product.name}</h1>
+        <p class="detail-price">{product.priceLabel}</p>
+        <p class="detail-description">{product.description}</p>
+        <p class="privacy-note">{product.priceNote}</p>
+        <dl class="detail-specs">
+          <div><dt>Color choices</dt><dd>{product.color}</dd></div>
+          <div><dt>Size</dt><dd>{product.size}</dd></div>
+          <div><dt>Print time</dt><dd>More than 12 hours, printed layer by layer</dd></div>
+          <div><dt>Getting it to you</dt><dd>Shipping or Everett pickup</dd></div>
+        </dl>
+        <FacebookLink class="button" aria-label={`Ask about ${product.name} on Facebook`}>Ask about a dragon <Icon name="diagonal" size={18}/></FacebookLink>
+        <p class="delivery-note"><Icon name="pin" size={16}/> Local pickup in Everett, Washington</p>
+        <div class="detail-faq">
+          <details><summary>Which colors are available?</summary><p>Choose fiery rainbow, green and blue, or pink and purple. Message us to confirm what is ready now.</p></details>
+          <details><summary>Do the dragons move?</summary><p>Yes. Their linked sections bend and wiggle from head to tail.</p></details>
+          <details><summary>How long does one take to make?</summary><p>Each dragon takes more than 12 hours to print layer by layer.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="zoom-dialog" data-zoom-dialog aria-label="Enlarged product photograph"><button data-close-zoom aria-label="Close photo"><Icon name="close"/></button><img src={product.images[0]} alt={`Enlarged photo of ${product.name}`} data-zoom-photo/></dialog>
+</Layout>
